@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  
+  --color-bg: #080c14;
+  --color-surface: #0d1424;
+  --color-glass: rgba(15, 25, 50, 0.6);
+  --color-border: rgba(80, 160, 255, 0.15);
+  --color-glow: #3b82f6;
+  --color-glow2: #06b6d4;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-text: #e2e8f0;
+  --color-muted: #64748b;
+}
+
+:root {
+  --bg: #080c14;
+  --surface: #0d1424;
+  --glass: rgba(15, 25, 50, 0.6);
+  --border: rgba(80, 160, 255, 0.15);
+  --glow: #3b82f6;
+  --glow2: #06b6d4;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text: #e2e8f0;
+  --muted: #64748b;
+}
+
+/* Custom scrollbars inside our dark control room */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(8, 12, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(80, 160, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--glow2);
+}
+
+/* Core styles to override defaults */
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
+  background-attachment: fixed;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Depth Glassmorphism Box-shadow rules */
+.glass-panel {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: 
+    0 0 0 1px var(--border), 
+    0 8px 32px rgba(0, 0, 0, 0.5), 
+    0 0 40px rgba(59, 130, 246, 0.08);
+  border-radius: 12px;
+}
+
+/* Specific Interactive 3D tilt effects for Gantt Bars */
+.gantt-bar {
+  transform: perspective(600px) rotateX(2deg);
+  transition: all 0.3s ease;
+}
+.gantt-bar:hover {
+  transform: perspective(600px) rotateX(0deg) scaleY(1.1);
+  box-shadow: 0 0 15px var(--glow);
+}
+
+.gantt-bar-3d {
+  transform: perspective(600px) rotateX(2deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+}
+.gantt-bar-3d:hover {
+  transform: perspective(600px) rotateX(0deg) scaleY(1.05);
+  box-shadow: 0 0 15px currentColor;
+}
+
+/* Sidebar Active Indicator styling */
+.sidebar-active {
+  border-left: 2px solid var(--glow) !important;
+  box-shadow: inset 4px 0 20px rgba(59, 130, 246, 0.15) !important;
+  background: rgba(59, 130, 246, 0.05) !important;
+  color: #3b82f6 !important;
+}
+
+/* KPI numbers font display & shadow glow */
+.kpi-number {
+  font-family: var(--font-display), "Orbitron", sans-serif;
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+/* Dynamic status pulse and animate pulse overrides */
+.status-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
+  animation: status-glow 2s infinite;
+}
+@keyframes status-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--success);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--success);
+  }
+}
+
+.pulse {
+  animation: pulse-anim 2s infinite;
+}
+@keyframes pulse-anim {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* KPI Card scale lift */
+.kpi-card {
+  transform: translateZ(0);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, border-color 0.3s;
+}
+.kpi-card:hover {
+  transform: translateY(-4px) translateZ(0);
+  border-color: rgba(80, 160, 255, 0.4);
+  box-shadow: 
+    0 0 0 1px rgba(80, 160, 255, 0.4), 
+    0 12px 40px rgba(0, 0, 0, 0.6), 
+    0 0 45px rgba(59, 130, 246, 0.15);
+}
+
+/* Neon glow texts */
+.neon-glow {
+  text-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+}
+.neon-glow-cyan {
+  text-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+}
+
+/* Custom indicator styles */
+.pulsing-green {
+  box-shadow: 0 0 12px var(--success);
+  animation: status-pulse-green 1.8s infinite ease-in-out;
+}
+@keyframes status-pulse-green {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 12px var(--success);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+    box-shadow: 0 0 4px var(--success);
+  }
+}
+
+/* At risk warning pulse */
+.pulsing-at-risk {
+  animation: at-risk-pulse 2s infinite ease-in-out;
+}
+@keyframes at-risk-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 4px rgba(245, 158, 11, 0.2);
+  }
+}

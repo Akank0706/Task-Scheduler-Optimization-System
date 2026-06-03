@@ -1,0 +1,8 @@
+{
+  "name": "Task Scheduler Optimization System",
+  "description": "An interactive constraint-aware task scheduler with advanced visual analytics, Gantt views, and automatic optimization comparisons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
